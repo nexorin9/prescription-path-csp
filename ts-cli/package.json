@@ -1,0 +1,32 @@
+{
+  "name": "prescription-path-csp-cli",
+  "version": "1.0.0",
+  "description": "处方路径约束求解器 CLI 工具 — TypeScript/Node.js 跨平台命令行界面",
+  "main": "dist/index.js",
+  "bin": {
+    "prescribe": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "dev": "tsc && node dist/index.js"
+  },
+  "keywords": [
+    "prescription",
+    "medical",
+    "drug",
+    "csp",
+    "constraint-solver"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "commander": "^11.1.0",
+    "chalk": "^4.1.2",
+    "axios": "^1.6.2"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.2"
+  }
+}

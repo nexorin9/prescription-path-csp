@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>处方路径约束求解器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="logo">
+        <div class="logo-icon">Rx</div>
+        <h1>处方路径约束求解器</h1>
+      </div>
+      <div id="systemStatus" class="status-badge online">
+        <span class="status-dot pulse"></span>检查中...
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="main-grid">
+      <!-- 输入表单 -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <span>📝</span>
+            患者信息输入
+          </h2>
+        </div>
+        <div class="card-body">
+          <form id="prescriptionForm">
+            <!-- 患者ID -->
+            <div class="form-group">
+              <label for="patientId">患者ID</label>
+              <input type="text" id="patientId" placeholder="输入患者ID自动加载信息">
+              <div class="form-hint">输入患者ID后自动填充患者信息</div>
+            </div>
+
+            <!-- 诊断 -->
+            <div class="form-group">
+              <label for="diagnosis">诊断（ICD-10编码）</label>
+              <input type="text" id="diagnosis" placeholder="如：J06.9（急性上呼吸道感染）">
+              <div class="form-hint">输入ICD-10编码，如 J06.9、I10（高血压）、E11.9（2型糖尿病）</div>
+            </div>
+
+            <!-- 过敏史 -->
+            <div class="form-group">
+              <label for="allergySelect">过敏史（可多选）</label>
+              <select id="allergySelect" multiple size="4">
+                <!-- 动态加载 -->
+              </select>
+              <div class="form-hint">按住 Ctrl/Cmd 可多选</div>
+            </div>
+
+            <!-- 当前用药 -->
+            <div class="form-group">
+              <label for="currentMedsSelect">当前用药（可多选）</label>
+              <select id="currentMedsSelect" multiple size="4">
+                <!-- 动态加载 -->
+              </select>
+              <div class="form-hint">选择患者当前正在服用的药物</div>
+            </div>
+
+            <!-- 候选药品 -->
+            <div class="form-group">
+              <label for="candidateDrugsSelect">候选药品范围（可多选）</label>
+              <select id="candidateDrugsSelect" multiple size="4">
+                <!-- 动态加载 -->
+              </select>
+              <div class="form-hint">留空则使用全部药品作为候选范围</div>
+            </div>
+
+            <!-- 按钮组 -->
+            <div class="btn-group">
+              <button type="button" id="solveBtn" class="btn btn-primary full-width">
+                开始求解
+              </button>
+              <button type="button" id="clearBtn" class="btn btn-secondary">
+                重置
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- 结果展示 -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <span>📊</span>
+            求解结果
+          </h2>
+        </div>
+        <div class="card-body">
+          <!-- 统计卡片 -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-value" id="safeDrugCount">0</div>
+              <div class="stat-label">安全药品</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="recommendedCount">0</div>
+              <div class="stat-label">推荐使用</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-value" id="cautionCount">0</div>
+              <div class="stat-label">需慎用</div>
+            </div>
+          </div>
+
+          <!-- 结果表格 -->
+          <div id="resultsSection" class="results-section" style="display: none;">
+            <div class="results-header">
+              <h3 class="results-title">安全药品列表</h3>
+              <span id="resultsCount" class="results-count">共 0 个</span>
+            </div>
+
+            <table>
+              <thead>
+                <tr>
+                  <th>药品名称</th>
+                  <th>剂型</th>
+                  <th>剂量</th>
+                  <th>安全等级</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="resultsTable">
+                <!-- 动态生成 -->
+              </tbody>
+            </table>
+
+            <!-- 处方输出 -->
+            <div style="margin-top: 20px;">
+              <div class="results-header">
+                <h3 class="results-title">完整处方报告</h3>
+                <button class="copy-btn" onclick="copyPrescriptionOutput()">复制全部</button>
+              </div>
+              <pre id="prescriptionOutput" class="prescription-output"></pre>
+            </div>
+          </div>
+
+          <!-- 空状态 -->
+          <div id="emptyState" class="empty-state">
+            <div class="empty-icon">💊</div>
+            <div class="empty-title">暂无求解结果</div>
+            <div class="empty-desc">请输入患者信息和诊断，选择左侧菜单开始求解</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast 通知 -->
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+  <script>
+    function copyPrescriptionOutput() {
+      const text = document.getElementById('prescriptionOutput')?.textContent || '';
+      if (text) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('处方报告已复制', 'success');
+        }).catch(() => {
+          showToast('复制失败', 'error');
+        });
+      }
+    }
+  </script>
+</body>
+</html>

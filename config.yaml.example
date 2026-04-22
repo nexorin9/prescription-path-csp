@@ -1,0 +1,39 @@
+# 处方路径约束求解器配置文件
+# 此文件为配置模板，实际配置请复制为 config.yaml
+
+# 求解器配置
+solver:
+  time_limit_ms: 5000          # 求解时间限制（毫秒），默认5000ms
+  num_solutions: 100           # 返回的最大解数量
+  enable_logging: true         # 是否启用日志
+  log_level: INFO              # 日志级别: DEBUG, INFO, WARNING, ERROR, CRITICAL
+  parallel_workers: 1          # 并行工作线程数
+
+# 数据源配置
+data_source:
+  drug_dict_path: data/drugs_sample.json              # 药品字典路径（相对于项目根目录）
+  interaction_dict_path: data/interactions_sample.json  # 药物相互作用数据路径
+  patient_data_path: data/patients_sample.json         # 患者数据路径
+  insurance_rules_path: data/insurance_rules_sample.yaml  # 医保规则路径
+  test_scenarios_path: data/test_scenarios.json       # 测试场景路径
+  history_data_path: data/history/                     # 历史数据目录
+
+# API服务配置
+api:
+  host: 0.0.0.0                # 监听地址
+  port: 8080                   # 监听端口
+  enable_cors: true           # 是否启用CORS跨域支持
+  api_key_required: false      # 是否需要API Key认证
+  rate_limit_per_minute: 60   # 每分钟请求限制
+
+# Web前端配置
+web_ui:
+  static_files_path: ts-api/public   # 静态文件目录
+  enable_interaction_checker: true   # 是否启用药物相互作用查询工具
+
+# 系统配置
+system:
+  log_dir: logs                 # 日志目录
+  data_output_dir: data/output  # 数据输出目录
+  temp_dir: tmp                 # 临时文件目录
+  max_batch_size: 100          # 最大批量处理数量

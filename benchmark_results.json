@@ -1,0 +1,429 @@
+{
+  "benchmark_date": "2026-04-22T19:59:47.011611",
+  "total_tests": 23,
+  "results": [
+    {
+      "test_name": "drug_count_10",
+      "drug_count": 10,
+      "constraint_count": 30,
+      "solve_time_ms": 12.526200036518276,
+      "memory_mb": 0.05285358428955078,
+      "solutions_found": 1,
+      "status": "success",
+      "timestamp": "2026-04-22T19:59:46.662997",
+      "details": {
+        "solve_time_ms": 12.526200036518276,
+        "memory_mb": 0.05285358428955078,
+        "solutions_found": 1,
+        "status": "success",
+        "time_limit_ms": 3000
+      }
+    },
+    {
+      "test_name": "drug_count_20",
+      "drug_count": 20,
+      "constraint_count": 40,
+      "solve_time_ms": 15.523100038990378,
+      "memory_mb": 0.03617382049560547,
+      "solutions_found": 1,
+      "status": "success",
+      "timestamp": "2026-04-22T19:59:46.678639",
+      "details": {
+        "solve_time_ms": 15.523100038990378,
+        "memory_mb": 0.03617382049560547,
+        "solutions_found": 1,
+        "status": "success",
+        "time_limit_ms": 3000
+      }
+    },
+    {
+      "test_name": "drug_count_50",
+      "drug_count": 50,
+      "constraint_count": 40,
+      "solve_time_ms": 15.488899894990027,
+      "memory_mb": 0.05910015106201172,
+      "solutions_found": 1,
+      "status": "success",
+      "timestamp": "2026-04-22T19:59:46.694277",
+      "details": {
+        "solve_time_ms": 15.488899894990027,
+        "memory_mb": 0.05910015106201172,
+        "solutions_found": 1,
+        "status": "success",
+        "time_limit_ms": 3000
+      }
+    },
+    {
+      "test_name": "constraint_complexity_no_constraints",
+      "drug_count": 50,
+      "constraint_count": 0,
+      "solve_time_ms": 14.474499970674515,
+      "memory_mb": 0.05883312225341797,
+      "solutions_found": 1,
+      "status": "success",
+      "timestamp": "2026-04-22T19:59:46.710249",
+      "details": {
+        "solve_time_ms": 14.474499970674515,
+        "memory_mb": 0.05883312225341797,
+        "solutions_found": 1,
+        "status": "success",
+        "time_limit_ms": 3000
+      }
+    },
+    {
+      "test_name": "constraint_complexity_low_constraints",
+      "drug_count": 50,
+      "constraint_count": 5,
+      "solve_time_ms": 15.754900057800114,
+      "memory_mb": 0.05552196502685547,
+      "solutions_found": 1,
+      "status": "success",
+      "timestamp": "2026-04-22T19:59:46.726406",
+      "details": {
+        "solve_time_ms": 15.754900057800114,
+        "memory_mb": 0.05552196502685547,
+        "solutions_found": 1,
+        "status": "success",
+        "time_limit_ms": 3000
+      }
+    },
+    {
+      "test_name": "constraint_complexity_medium_constraints",
+      "drug_count": 50,
+      "constraint_count": 15,
+      "solve_time_ms": 15.455599990673363,
+      "memory_mb": 0.05949211120605469,
+      "solutions_found": 1,
+      "status": "success",
+      "timestamp": "2026-04-22T19:59:46.742190",
+      "details": {
+        "solve_time_ms": 15.455599990673363,
+        "memory_mb": 0.05949211120605469,
+        "solutions_found": 1,
+        "status": "success",
+        "time_limit_ms": 3000
+      }
+    },
+    {
+      "test_name": "constraint_complexity_high_constraints",
+      "drug_count": 50,
+      "constraint_count": 30,
+      "solve_time_ms": 15.393699984997511,
+      "memory_mb": 0.055016517639160156,
+      "solutions_found": 1,
+      "status": "success",
+      "timestamp": "2026-04-22T19:59:46.757792",
+      "details": {
+        "solve_time_ms": 15.393699984997511,
+        "memory_mb": 0.055016517639160156,
+        "solutions_found": 1,
+        "status": "success",
+        "time_limit_ms": 3000
+      }
+    },
+    {
+      "test_name": "constraint_complexity_very_high_constraints",
+      "drug_count": 50,
+      "constraint_count": 50,
+      "solve_time_ms": 15.619000070728362,
+      "memory_mb": 0.05893993377685547,
+      "solutions_found": 1,
+      "status": "success",
+      "timestamp": "2026-04-22T19:59:46.773563",
+      "details": {
+        "solve_time_ms": 15.619000070728362,
+        "memory_mb": 0.05893993377685547,
+        "solutions_found": 1,
+        "status": "success",
+        "time_limit_ms": 3000
+      }
+    },
+    {
+      "test_name": "scenario_TS001",
+      "drug_count": 2,
+      "constraint_count": 6,
+      "solve_time_ms": 14.140799990855157,
+      "memory_mb": 0.027265548706054688,
+      "solutions_found": 1,
+      "status": "success",
+      "timestamp": "2026-04-22T19:59:46.789271",
+      "details": {
+        "scenario_name": "高血压患者新发上呼吸道感染",
+        "expected_outcome": {
+          "D005_status": "unsafe",
+          "D005_reason": "左氧氟沙星禁用于病毒性上感",
+          "D001_status": "safe",
+          "alternative_drugs": [
+            "D003"
+          ]
+        }
+      }
+    },
+    {
+      "test_name": "scenario_TS002",
+      "drug_count": 1,
+      "constraint_count": 3,
+      "solve_time_ms": 15.741200069896877,
+      "memory_mb": 0.024816513061523438,
+      "solutions_found": 1,
+      "status": "success",
+      "timestamp": "2026-04-22T19:59:46.805312",
+      "details": {
+        "scenario_name": "糖尿病合并高血压患者开具头痛药",
+        "expected_outcome": {
+          "D002_status": "unsafe",
+          "D002_reason": "布洛芬与格列齐特联用可能增加低血糖风险",
+          "alternative_drugs": [
+            "D001"
+          ]
+        }
+      }
+    },
+    {
+      "test_name": "scenario_TS003",
+      "drug_count": 1,
+      "constraint_count": 3,
+      "solve_time_ms": 15.819499967619777,
+      "memory_mb": 0.024926185607910156,
+      "solutions_found": 1,
+      "status": "success",
+      "timestamp": "2026-04-22T19:59:46.821141",
+      "details": {
+        "scenario_name": "急性心肌梗死后用药安全检查",
+        "expected_outcome": {
+          "D002_status": "unsafe",
+          "D002_reason": "急性心梗早期禁用非甾体抗炎药",
+          "alternative_drugs": [
+            "D001"
+          ]
+        }
+      }
+    },
+    {
+      "test_name": "scenario_TS004",
+      "drug_count": 1,
+      "constraint_count": 1,
+      "solve_time_ms": 15.618000063113868,
+      "memory_mb": 0.025053024291992188,
+      "solutions_found": 1,
+      "status": "success",
+      "timestamp": "2026-04-22T19:59:46.837071",
+      "details": {
+        "scenario_name": "慢性胃炎患者需用抗生素",
+        "expected_outcome": {
+          "D049_status": "caution",
+          "D049_reason": "甲硝唑可引起胃肠道不适，慢性胃炎患者需注意",
+          "safe_duration_note": "建议疗程不超过14天"
+        }
+      }
+    },
+    {
+      "test_name": "scenario_TS005",
+      "drug_count": 1,
+      "constraint_count": 3,
+      "solve_time_ms": 15.838699997402728,
+      "memory_mb": 0.024816513061523438,
+      "solutions_found": 1,
+      "status": "success",
+      "timestamp": "2026-04-22T19:59:46.853068",
+      "details": {
+        "scenario_name": "哮喘患者需用β受体阻滞剂",
+        "expected_outcome": {
+          "D010_status": "unsafe",
+          "D010_reason": "非选择性β受体阻滞剂可能诱发哮喘",
+          "alternative_drugs": [
+            "D007",
+            "D009",
+            "D035"
+          ]
+        }
+      }
+    },
+    {
+      "test_name": "scenario_TS006",
+      "drug_count": 1,
+      "constraint_count": 4,
+      "solve_time_ms": 15.544200083240867,
+      "memory_mb": 0.024816513061523438,
+      "solutions_found": 1,
+      "status": "success",
+      "timestamp": "2026-04-22T19:59:46.868891",
+      "details": {
+        "scenario_name": "抑郁症患者需用镇痛药",
+        "expected_outcome": {
+          "D001_status": "safe",
+          "D001_note": "对乙酰氨基酚与舍曲林无明显相互作用"
+        }
+      }
+    },
+    {
+      "test_name": "scenario_TS007",
+      "drug_count": 1,
+      "constraint_count": 0,
+      "solve_time_ms": 16.108999960124493,
+      "memory_mb": 0.025846481323242188,
+      "solutions_found": 1,
+      "status": "success",
+      "timestamp": "2026-04-22T19:59:46.884758",
+      "details": {
+        "scenario_name": "帕金森病患者失眠用药",
+        "expected_outcome": {
+          "D069_status": "unsafe",
+          "D069_reason": "艾司唑仑可能加重帕金森症状",
+          "alternative_drugs": [
+            "D041"
+          ]
+        }
+      }
+    },
+    {
+      "test_name": "scenario_TS008",
+      "drug_count": 1,
+      "constraint_count": 1,
+      "solve_time_ms": 15.172700048424304,
+      "memory_mb": 0.025574684143066406,
+      "solutions_found": 1,
+      "status": "success",
+      "timestamp": "2026-04-22T19:59:46.900545",
+      "details": {
+        "scenario_name": "类风湿关节炎患者需用糖皮质激素",
+        "expected_outcome": {
+          "D108_status": "caution",
+          "D108_reason": "糖皮质激素可能升高血糖，糖尿病患者需监测",
+          "monitoring_required": "定期监测血糖和血压"
+        }
+      }
+    },
+    {
+      "test_name": "scenario_TS009",
+      "drug_count": 1,
+      "constraint_count": 1,
+      "solve_time_ms": 15.893899952061474,
+      "memory_mb": 0.03154945373535156,
+      "solutions_found": 1,
+      "status": "success",
+      "timestamp": "2026-04-22T19:59:46.916443",
+      "details": {
+        "scenario_name": "肝损伤患者需用他汀类",
+        "expected_outcome": {
+          "D028_status": "caution",
+          "D028_reason": "肝功能异常患者他汀类需减量使用",
+          "dose_adjustment": "建议从10mg起始，4周后复查肝功能"
+        }
+      }
+    },
+    {
+      "test_name": "scenario_TS010",
+      "drug_count": 1,
+      "constraint_count": 3,
+      "solve_time_ms": 15.708800056017935,
+      "memory_mb": 0.024816513061523438,
+      "solutions_found": 1,
+      "status": "success",
+      "timestamp": "2026-04-22T19:59:46.932425",
+      "details": {
+        "scenario_name": "肾功能不全患者需用ACEI",
+        "expected_outcome": {
+          "D008_status": "caution",
+          "D008_reason": "ACEI类可能加重肾功能不全，需监测肾功能和血钾",
+          "monitoring_required": "用药后2周内复查肾功能"
+        }
+      }
+    },
+    {
+      "test_name": "scenario_TS011",
+      "drug_count": 1,
+      "constraint_count": 2,
+      "solve_time_ms": 15.781800029799342,
+      "memory_mb": 0.02492237091064453,
+      "solutions_found": 1,
+      "status": "success",
+      "timestamp": "2026-04-22T19:59:46.948306",
+      "details": {
+        "scenario_name": "儿童肺炎抗生素选择",
+        "expected_outcome": {
+          "D005_status": "unsafe",
+          "D005_reason": "喹诺酮类禁用于18岁以下儿童",
+          "alternative_drugs": [
+            "D003",
+            "D004"
+          ]
+        }
+      }
+    },
+    {
+      "test_name": "scenario_TS012",
+      "drug_count": 1,
+      "constraint_count": 2,
+      "solve_time_ms": 15.55819995701313,
+      "memory_mb": 0.027967453002929688,
+      "solutions_found": 1,
+      "status": "success",
+      "timestamp": "2026-04-22T19:59:46.963960",
+      "details": {
+        "scenario_name": "高血压患者需用中药注射剂",
+        "expected_outcome": {
+          "D024_status": "unsafe",
+          "D024_reason": "丹参酮IIA注射液不推荐用于高血压",
+          "alternative_note": "如需活血化瘀治疗，建议在心内科医生指导下选择其他方案"
+        }
+      }
+    },
+    {
+      "test_name": "scenario_TS013",
+      "drug_count": 1,
+      "constraint_count": 2,
+      "solve_time_ms": 15.65879990812391,
+      "memory_mb": 0.028188705444335938,
+      "solutions_found": 1,
+      "status": "success",
+      "timestamp": "2026-04-22T19:59:46.979698",
+      "details": {
+        "scenario_name": "糖尿病患者需用伪麻黄碱感冒药",
+        "expected_outcome": {
+          "D019_status": "caution",
+          "D019_reason": "伪麻黄碱可能影响血糖控制",
+          "monitoring_required": "密切监测血糖水平"
+        }
+      }
+    },
+    {
+      "test_name": "scenario_TS014",
+      "drug_count": 1,
+      "constraint_count": 3,
+      "solve_time_ms": 15.779400011524558,
+      "memory_mb": 0.029371261596679688,
+      "solutions_found": 1,
+      "status": "success",
+      "timestamp": "2026-04-22T19:59:46.995607",
+      "details": {
+        "scenario_name": "多药联用安全检查",
+        "expected_outcome": {
+          "D031_status": "caution",
+          "D031_reason": "贝那普利与螺内酯联用可能增加高钾血症风险",
+          "monitoring_required": "用药后2周内复查血钾",
+          "alternative_suggestion": "可考虑呋塞米替代，需监测电解质"
+        }
+      }
+    },
+    {
+      "test_name": "scenario_TS015",
+      "drug_count": 1,
+      "constraint_count": 2,
+      "solve_time_ms": 15.606799977831542,
+      "memory_mb": 0.027059555053710938,
+      "solutions_found": 1,
+      "status": "success",
+      "timestamp": "2026-04-22T19:59:47.011611",
+      "details": {
+        "scenario_name": "胃病患者需用抗血小板",
+        "expected_outcome": {
+          "D026_status": "caution",
+          "D026_reason": "阿司匹林可能加重胃黏膜损伤",
+          "recommendation": "建议加用质子泵抑制剂保护胃黏膜",
+          "monitoring_required": "注意观察消化道症状"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+# 处方路径约束求解器 - Docker Compose 配置
+# 启动完整服务栈：Python 求解器 + Node.js API + 前端
+
+services:
+  # Python 求解器服务
+  python-solver:
+    build:
+      context: .
+      dockerfile: Dockerfile.python
+    container_name: prescription-solver
+    restart: unless-stopped
+    volumes:
+      # 挂载数据目录，支持外部更新规则
+      - ./data:/app/data:ro
+    environment:
+      - PYTHONUNBUFFERED=1
+      - PYTHONPATH=/app
+    networks:
+      - prescription-net
+    healthcheck:
+      test: ["CMD", "python", "-c", "from src.engine.solver import PrescriptionSolver; print('OK')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+  # Node.js API 服务
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: prescription-api
+    restart: unless-stopped
+    ports:
+      - "${API_PORT:-3000}:3000"
+    environment:
+      - NODE_ENV=production
+      - PYTHON_SOLVER_HOST=python-solver
+      - PYTHON_SOLVER_PORT=5000
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - API_PORT=3000
+      - API_KEY=${API_KEY:-}
+    volumes:
+      # 挂载数据目录
+      - ./data:/app/src/data:ro
+      # 挂载日志目录
+      - prescription-logs:/app/logs
+    depends_on:
+      python-solver:
+        condition: service_healthy
+    networks:
+      - prescription-net
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/api/health', (r) => process.exit(r.statusCode === 200 ? 0 : 1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+
+  # 前端静态服务（可选，用于开发预览）
+  # 前端文件已集成到 API 服务中，通过 /public 访问
+
+networks:
+  prescription-net:
+    driver: bridge
+
+volumes:
+  prescription-logs:
